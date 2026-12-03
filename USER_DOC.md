@@ -23,7 +23,7 @@ In order to start the containerized stack, simply run:
 
 Or manually using:
 
-    docker compose up -d --build
+    docker compose -f srcs/docker-compose.yml up -d  --build
 
 And to stop the stack, run:
 
@@ -31,7 +31,7 @@ And to stop the stack, run:
 
 Or manually:
 
-    docker compose down
+    docker compose -f srcs/docker-compose.yml down -v
 
 ## Accessing the website:
 
@@ -44,8 +44,8 @@ Then login using your admin credentials.
 
 ### Locating credentials:
 
-- All **non-sensitive** credentials are located in the [**.env**](/.env) file.  
-- Other **sensitive** credentials (such as passwords) are in [**secrets/**](/secrets/) foler in file format.
+- All **non-sensitive** credentials are located in the [**srcs/.env**](srcs/.env) file.  
+- Other **sensitive** credentials (such as passwords) are in [**srcs/secrets/**](srcs/secrets/) foler in file format.
 
 ### Managing credentials:
 

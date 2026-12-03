@@ -20,21 +20,25 @@ To configure the stack, you mainly want to work with two locations:
 
 These are not provided by default, instead you'll have to copy their templates located at:
 
-* [**secrets_template/**](/secrets_template/)
-* [**env_template**](/env_template)
+* [**srcs/secrets_example/**](srcs/secrets_example/)
+* [**srcs/env_example**](srcs/env_example)
 
 Rename them using the following commands:
 
 ```bash
-mv secrets_template secrets
-mv env_template .env
+mv srcs/secrets_example srcs/secrets
+mv srcs/env_example srcs/.env
 ```
 
 Then fill all the fields to have the credentials you want.
 
 ### Secrets:
 
-SECREEEETS
+You will deal mainly with three secrets localed:
+
+- `maria_password.txt`: The password for mariadb user.
+- `wp_admin_password.txt`: The password for the wordpress admin user.
+- `ftp_password.txt`: The ftp user password.
 
 ## Starting the stack:
 
@@ -44,9 +48,49 @@ After filling the configuration files in `.env` and `secrets/`, you can start th
 
 Or you can use the docker command directly:
 
-    docker compose up -d --build
+    docker compose -f srcs/docker-compose.yml up -d  --build
 
 This will build and start the containers in the background.
 
-## Use relevant commands to manage the containers and volumes.
-## Identify where the project data is stored and how it persists.
+And to stop the containers, run the following make rule:
+
+    make down
+
+Or the following docker compose command:
+
+    docker compose -f srcs/docker-compose.yml down -v
+
+## Management:
+
+### Containers:
+
+To list all running containers, run the following in your shell:
+
+    docker ps
+
+> Containers of the stack will most likely have a `srcs-` prepended to them due to the directory containing the compose file.
+
+To run an interactive shell in a running container, run the following:
+
+    docker exec -it <container-name> bash
+
+And to stop a running containers simple run:
+
+    docker kill <container-name>
+
+### Volumes:
+
+In order to list available volumes, run:
+
+    docker volumes list
+
+> The volumes of the stack will also have `src_` prepended to them.
+
+## Project Data:
+
+The project data is stored mainly on two volumes, `wp_files` and `db_files`.
+
+| Volume       | Directory                       | Description                         |
+|--------------|---------------------------------|-------------------------------------|
+| **wp_files** | `/home/atahiri-/data/wp_files/` | Contains all the wordpress files    |
+| **db_files** | `/home/atahiri-/data/db_files/` | Contains the mariadb database files |
