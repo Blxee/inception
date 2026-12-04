@@ -1,7 +1,7 @@
 FROM debian:bookworm
 
 RUN apt update -y \
-  && apt install vsftpd vim ftp -y \
+  && apt install vsftpd -y \
   && rm -rf /var/lib/apt/lists/*
 
 COPY entrypoint.sh /usr/local/bin/entrypoint.sh
