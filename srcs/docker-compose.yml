@@ -1,6 +1,7 @@
 services:
   nginx:
     build: nginx
+    image: nginx
     depends_on:
       - wordpress
     networks:
@@ -13,6 +14,7 @@ services:
 
   wordpress:
     build: wordpress
+    image: wordpress
     depends_on:
       - mariadb
       - redis
@@ -32,6 +34,7 @@ services:
 
   mariadb:
     build: mariadb
+    image: mariadb
     networks:
       - neet
     volumes:
@@ -45,18 +48,21 @@ services:
 
   redis:
     build: redis
+    image: redis
     networks:
       - neet
     restart: unless-stopped
 
   adminer:
     build: adminer
+    image: adminer
     networks:
       - neet
     restart: unless-stopped
 
   ftp:
     build: ftp
+    image: ftp
     volumes:
       - wp_files:/var/www/html
     ports:
@@ -73,12 +79,14 @@ services:
 
   chess:
     build: chess
+    image: chess
     networks:
       - neet
     restart: unless-stopped
 
   cadvisor:
     build: cadvisor
+    image: cadvisor
     networks:
       - neet
     restart: unless-stopped
