@@ -4,6 +4,9 @@ PASV_MAX_PORT=30009
 MARIA_USER=wp_user
 MARIA_DB_NAME=wp_db
 
+WP_USERNAME=wp_user
+WP_EMAIL=user@example.com
+
 WP_ADMIN_USERNAME=admin
 WP_ADMIN_EMAIL=admin@example.com
 

@@ -19,6 +19,7 @@ if [ ! -f wp-config.php ]; then
         --admin_password="$(cat /run/secrets/wp_admin_password)" \
         --admin_email="$WP_ADMIN_EMAIL" \
         --skip-email
+    wp user create --allow-root $WP_USERNAME $WP_EMAIL --user_pass="$(cat /run/secrets/wp_password)"
     # enable redis
     wp config set WP_REDIS_HOST redis --type=constant --allow-root
     wp config set WP_REDIS_PORT 6379 --raw --type=constant --allow-root
