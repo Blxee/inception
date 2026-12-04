@@ -60,12 +60,15 @@ services:
     volumes:
       - wp_files:/var/www/html
     ports:
-      - "2020:20"
-      - "2121:21"
+      - "20:20"
+      - "21:21"
       - "${PASV_MIN_PORT}-${PASV_MAX_PORT}:${PASV_MIN_PORT}-${PASV_MAX_PORT}"
     environment:
+      - FTP_USER=${FTP_USER}
       - PASV_MIN_PORT=${PASV_MIN_PORT}
       - PASV_MAX_PORT=${PASV_MAX_PORT}
+    secrets:
+      - ftp_password
     restart: unless-stopped
 
   chess:
@@ -108,3 +111,5 @@ secrets:
     file: ./secrets/maria_password.txt
   wp_admin_password:
     file: ./secrets/wp_admin_password.txt
+  ftp_password:
+    file: ./secrets/ftp_password.txt
