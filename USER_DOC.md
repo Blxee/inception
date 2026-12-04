@@ -61,4 +61,13 @@ After starting the stack, you can verify that the service are running by simply 
 
 You know the service are up when you see 8 lines with the name of each service, something like this:
 
-    replace with actual docker ps output
+    CONTAINER ID   IMAGE       COMMAND                  CREATED         STATUS         PORTS                                                                                                                      NAMES
+    fd3f4c496acd   nginx       "nginx -g 'daemon of…"   7 minutes ago   Up 7 minutes   0.0.0.0:443->443/tcp, [::]:443->443/tcp                                                                                    srcs-nginx-1
+    11832ed3ae40   wordpress   "/usr/local/bin/conf…"   7 minutes ago   Up 7 minutes   9000/tcp                                                                                                                   srcs-wordpress-1
+    4a6e7ac5cef8   adminer     "apache2ctl -D FOREG…"   7 minutes ago   Up 7 minutes   80/tcp                                                                                                                     srcs-adminer-1
+    9aab58cfcc8e   ftp         "/usr/local/bin/entr…"   7 minutes ago   Up 7 minutes   0.0.0.0:20-21->20-21/tcp, [::]:20-21->20-21/tcp, 0.0.0.0:30000-30009->30000-30009/tcp, [::]:30000-30009->30000-30009/tcp   srcs-ftp-1
+    f288e10f3d26   redis       "redis-server /etc/r…"   7 minutes ago   Up 7 minutes   6379/tcp                                                                                                                   srcs-redis-1
+    fc06c9251a03   chess       "python3 -m http.ser…"   7 minutes ago   Up 7 minutes   80/tcp                                                                                                                     srcs-chess-1
+    763fdc5a58f1   cadvisor    "/usr/local/bin/cadv…"   7 minutes ago   Up 7 minutes   80/tcp                                                                                                                     srcs-cadvisor-1
+    a69aa6d8755c   mariadb     "/usr/local/bin/entr…"   7 minutes ago   Up 7 minutes   3306/tcp                                                                                                                   srcs-mariadb-1
+                                                                                                                            
