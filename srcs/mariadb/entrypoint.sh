@@ -1,4 +1,7 @@
 #!/bin/bash
+
+mkdir -p /var/lib/mysql /run/mysqld
+chown -R mysql:mysql /var/lib/mysql /run/mysqld
 mariadbd-safe &
 
 until mariadb-admin ping --silent
