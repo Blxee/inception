@@ -1,13 +1,13 @@
 PASV_MIN_PORT=30000
 PASV_MAX_PORT=30009
 
-MARIA_USER=wp_user
-MARIA_DB_NAME=wp_db
+MARIA_USER=Mariadb user name
+MARIA_DB_NAME=Mariadb database name
 
-WP_USERNAME=wp_user
-WP_EMAIL=user@example.com
+WP_USERNAME=Wordpress user name
+WP_EMAIL=Wordpress user email
 
-WP_ADMIN_USERNAME=admin
-WP_ADMIN_EMAIL=admin@example.com
+WP_ADMIN_USERNAME=Wordpress admin user name
+WP_ADMIN_EMAIL=Wordpress admin user email
 
-FTP_USER=ftp_user
+FTP_USER=FTP user name
