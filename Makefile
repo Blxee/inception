@@ -8,13 +8,15 @@ up: $(WP_VOLUME) $(DB_VOLUME)
 
 down:
 	docker compose -f srcs/docker-compose.yml down -v
-	sudo rm -rf $(WP_VOLUME) $(DB_VOLUME)
 
 $(WP_VOLUME):
 	mkdir -p $@
 
 $(DB_VOLUME):
 	mkdir -p $@
+
+clean:
+	sudo rm -rf $(WP_VOLUME) $(DB_VOLUME)
 
 re: down up
 
