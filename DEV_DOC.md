@@ -25,6 +25,8 @@ These are not provided by default, instead you'll have to copy their templates l
 
 Rename them using the following commands:
 
+> if you want to access the site via a custom host name you can do the following: `echo "127.0.0.1 atahiri-.42.fr" >> /etc/hosts`
+
 ```bash
 mv srcs/secrets_example srcs/secrets
 mv srcs/env_example srcs/.env
@@ -38,6 +40,7 @@ You will deal mainly with three secrets localed:
 
 - `maria_password.txt`: The password for mariadb user.
 - `wp_admin_password.txt`: The password for the wordpress admin user.
+- `wp_password.txt`: The password for the wordpress user.
 - `ftp_password.txt`: The ftp user password.
 
 ## Starting the stack:
@@ -92,5 +95,5 @@ The project data is stored mainly on two volumes, `wp_files` and `db_files`.
 
 | Volume       | Directory                       | Description                         |
 |--------------|---------------------------------|-------------------------------------|
-| **wp_files** | `/home/atahiri-/data/wp_files/` | Contains all the wordpress files    |
-| **db_files** | `/home/atahiri-/data/db_files/` | Contains the mariadb database files |
+| **wp_files** | `/home/atahiri-/data/wordpress` | Contains all the wordpress files    |
+| **db_files** | `/home/atahiri-/data/mysql`     | Contains the mariadb database files |
