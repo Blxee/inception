@@ -1,5 +1,7 @@
 #!/bin/bash
 
+set -e
+
 mkdir -p /var/lib/mysql /run/mysqld
 chown -R mysql:mysql /var/lib/mysql /run/mysqld
 

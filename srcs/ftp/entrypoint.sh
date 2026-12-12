@@ -1,5 +1,7 @@
 #!/bin/sh
 
+set -e
+
 useradd -m $FTP_USER
 chown -R $FTP_USER:$FTP_USER /var/www/html
 
