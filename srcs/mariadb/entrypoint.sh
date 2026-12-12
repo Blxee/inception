@@ -2,6 +2,12 @@
 
 mkdir -p /var/lib/mysql /run/mysqld
 chown -R mysql:mysql /var/lib/mysql /run/mysqld
+
+if [ ! -d /var/lib/mysql/mysql ]; then
+    mariadb-install-db --user=mysql --datadir=/var/lib/mysql \
+        --auth-root-authentication-method=socket --skip-test-db
+fi
+
 mariadbd-safe &
 
 until mariadb-admin ping --silent
