@@ -7,7 +7,7 @@ MARIA_DB_NAME=Mariadb database name
 WP_USERNAME=Wordpress user name
 WP_EMAIL=Wordpress user email
 
-WP_ADMIN_USERNAME=Wordpress admin user name
-WP_ADMIN_EMAIL=Wordpress admin user email
+WP_ADMIN_USERNAME=Wordpress user name
+WP_ADMIN_EMAIL=Wordpress user email
 
 FTP_USER=FTP user name
