@@ -5,6 +5,7 @@ RUN apt-get -y update && apt-get -y install \
     php-mysql \
     php-cli \
     php-redis \
+    php-zip \
     curl \
     mariadb-client \
     && rm -rf /var/lib/apt/lists/*
